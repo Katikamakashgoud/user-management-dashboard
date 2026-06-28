@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // GitHub Pages serves from /repo-name/ — set GITHUB_PAGES=true in CI
-  base: process.env.GITHUB_PAGES ? '/user-management-dashboard/' : '/',
+  // GitHub Pages serves from /repo-name/ — set base path dynamically if building in GitHub Actions
+  base: process.env.GITHUB_ACTIONS || process.env.GITHUB_PAGES ? '/user-management-dashboard/' : '/',
   plugins: [react(), tailwindcss()],
 });

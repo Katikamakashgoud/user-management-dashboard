@@ -2,26 +2,30 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateUserForm(values) {
   const errors = {};
+  const firstName = String(values?.firstName || '').trim();
+  const lastName = String(values?.lastName || '').trim();
+  const email = String(values?.email || '').trim();
+  const department = String(values?.department || '').trim();
 
-  if (!values.firstName?.trim()) {
+  if (!firstName) {
     errors.firstName = 'First name is required';
-  } else if (values.firstName.trim().length < 2) {
+  } else if (firstName.length < 2) {
     errors.firstName = 'First name must be at least 2 characters';
   }
 
-  if (!values.lastName?.trim()) {
+  if (!lastName) {
     errors.lastName = 'Last name is required';
-  } else if (values.lastName.trim().length < 2) {
+  } else if (lastName.length < 2) {
     errors.lastName = 'Last name must be at least 2 characters';
   }
 
-  if (!values.email?.trim()) {
+  if (!email) {
     errors.email = 'Email is required';
-  } else if (!EMAIL_REGEX.test(values.email.trim())) {
+  } else if (!EMAIL_REGEX.test(email)) {
     errors.email = 'Enter a valid email address';
   }
 
-  if (!values.department) {
+  if (!department) {
     errors.department = 'Department is required';
   }
 
@@ -29,5 +33,5 @@ export function validateUserForm(values) {
 }
 
 export function hasValidationErrors(errors) {
-  return Object.keys(errors).length > 0;
+  return Object.keys(errors || {}).length > 0;
 }
